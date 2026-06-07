@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ihering — Filosofía del Derecho</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --parchment: #f5ede0;
+    --gold: #c8962a;
+    --rust: #8b3a1e;
+    --sage: #3d5a3e;
+    --cream: #faf6ef;
+    --border: #c8962a44;
+    --shadow: rgba(26,18,9,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(200,150,42,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(139,58,30,0.1) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 span { color: var(--gold); font-style: italic; }
+  .hero-years {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: #a09080;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: #c8b89a;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-nav {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-nav a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    border: 1px solid rgba(200,150,42,0.4);
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .hero-nav a:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: var(--gold); z-index: 100;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  /* MAIN LAYOUT */
+  main { max-width: 860px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 4rem 0 1.5rem;
+  }
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    border: 1px solid var(--gold);
+    padding: 0.25rem 0.5rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  /* QUOTE BLOCKS */
+  .quote {
+    border-left: 3px solid var(--gold);
+    background: rgba(200,150,42,0.06);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #3a2a18;
+    position: relative;
+  }
+  .quote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    opacity: 0.3;
+    position: absolute;
+    top: -0.5rem; left: 0.75rem;
+    line-height: 1;
+  }
+  .quote-attr {
+    display: block; margin-top: 0.5rem;
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* HIGHLIGHT BOXES */
+  .highlight-box {
+    border: 1px solid var(--border);
+    background: var(--parchment);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 2px;
+  }
+  .highlight-box.key {
+    border-color: var(--rust);
+    background: rgba(139,58,30,0.04);
+  }
+  .highlight-box.concept {
+    border-color: var(--sage);
+    background: rgba(61,90,62,0.04);
+  }
+  .highlight-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .highlight-box.key h3 { color: var(--rust); }
+  .highlight-box.concept h3 { color: var(--sage); }
+  .box-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+  .embed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .embed-card {
+    border: 1px solid var(--border);
+    background: var(--parchment);
+    border-radius: 4px;
+    padding: 1rem;
+  }
+  .embed-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.1rem;
+  }
+  .unit-label {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.25rem 0.5rem;
+    border-radius: 2px;
+  }
+  .embed-card iframe {
+    width: 100%;
+    min-height: 260px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 4px;
+  }
+  .embed-card a {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 0.45rem 0.8rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .embed-card a:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .key .box-label { background: var(--rust); color: white; }
+  .concept .box-label { background: var(--sage); color: white; }
+  .default .box-label { background: var(--gold); color: var(--ink); }
+
+  /* EVOLUTION TIMELINE */
+  .timeline {
+    position: relative;
+    margin: 2rem 0;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0.5rem; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--rust));
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s;
+  }
+  .timeline-item.visible {
+    opacity: 1; transform: translateX(0);
+  }
+  .timeline-dot {
+    position: absolute; left: -1.75rem; top: 0.35rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.25rem;
+  }
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-desc { font-size: 0.95rem; color: #4a3a28; }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+    margin: 1.5rem 0; font-size: 0.95rem;
+  }
+  .compare-table th {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--gold);
+    text-align: left;
+  }
+  .compare-table th:first-child { color: var(--rust); }
+  .compare-table th:last-child { color: var(--sage); }
+  .compare-table td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:hover td { background: rgba(200,150,42,0.05); }
+  .compare-table .aspect {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: #8a7060;
+    letter-spacing: 0.05em;
+  }
+
+  /* CONCEPT MAP */
+  .concept-map {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 2rem;
+    margin: 2rem 0;
+    color: var(--parchment);
+  }
+  .concept-map-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .concept-center {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--gold);
+    display: inline-block;
+    margin: 0 auto 1.5rem;
+    width: 100%;
+  }
+  .concept-branches {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .concept-branch {
+    border: 1px solid rgba(200,150,42,0.3);
+    padding: 0.75rem;
+    border-radius: 2px;
+  }
+  .concept-branch-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .concept-branch p {
+    font-size: 0.88rem;
+    color: #c8b89a;
+    margin: 0;
+  }
+
+  /* ACCORDION */
+  .accordion { margin: 1.5rem 0; }
+  .accordion-item { border-bottom: 1px solid var(--border); }
+  .accordion-trigger {
+    width: 100%; text-align: left;
+    background: none; border: none; cursor: pointer;
+    padding: 1rem 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: color 0.2s;
+  }
+  .accordion-trigger:hover { color: var(--rust); }
+  .accordion-trigger .icon {
+    font-size: 1.2rem; color: var(--gold);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .accordion-trigger.open .icon { transform: rotate(45deg); }
+  .accordion-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+    font-size: 0.97rem;
+  }
+  .accordion-body-inner { padding: 0 0 1.25rem; }
+
+  /* OBRA CARDS */
+  .obras-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem; margin: 1.5rem 0;
+  }
+  .obra-card {
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    background: var(--parchment);
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .obra-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 20px var(--shadow); }
+  .obra-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .obra-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin: 0.25rem 0;
+    font-style: italic;
+  }
+  .obra-subtitle { font-size: 0.82rem; color: #6a5a48; }
+
+  /* KEY IDEAS */
+  .key-idea {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.25rem;
+    align-items: flex-start;
+  }
+  .key-idea-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: white;
+    background: var(--rust);
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 0.15rem;
+  }
+  .key-idea-text { font-size: 0.97rem; }
+  .key-idea-text strong { color: var(--rust); }
+
+  /* DIVIDER */
+  .divider {
+    text-align: center; margin: 3rem 0;
+    color: var(--gold); font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.3em;
+  }
+
+  /* REPASO BOX */
+  .repaso {
+    background: var(--ink);
+    color: var(--parchment);
+    padding: 2rem;
+    margin: 3rem 0;
+    border-radius: 2px;
+  }
+  .repaso h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .repaso-q {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,150,42,0.2);
+  }
+  .repaso-q:last-child { border-bottom: none; }
+  .repaso-q .q {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.3rem;
+    text-transform: uppercase;
+  }
+  .repaso-q .a {
+    font-size: 0.95rem;
+    color: #c8b89a;
+    display: none;
+  }
+  .repaso-q.revealed .a { display: block; }
+  .reveal-btn {
+    background: none; border: 1px solid rgba(200,150,42,0.4);
+    color: #a09080; padding: 0.2rem 0.6rem;
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    cursor: pointer; letter-spacing: 0.05em; margin-top: 0.3rem;
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { background: var(--gold); color: var(--ink); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .concept-branches { grid-template-columns: 1fr; }
+    .compare-table { font-size: 0.85rem; }
+    .obras-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">Filosofía del Derecho · Unidad Completa</p>
+  <h1>Rudolf von <span>Ihering</span></h1>
+  <p class="hero-years">1818 — 1892</p>
+  <p class="hero-subtitle">El jurista que transformó la ciencia del Derecho desde la lógica formal hacia el fin, la utilidad y la lucha.</p>
+  <nav class="hero-nav">
+    <a href="#vida">Vida y obras</a>
+    <a href="#espiritu">Espíritu romano</a>
+    <a href="#evolucion">Evolución intelectual</a>
+    <a href="#fin">El fin en el Derecho</a>
+    <a href="#costumbre-ley">Costumbre vs. ley</a>
+    <a href="#zweck-sociedad">Sociedad y moral</a>
+    <a href="#estado-coaccion">Estado y coacción</a>
+    <a href="#moral-comparada">Ihering vs. Bentham/Mill</a>
+    <a href="#cuadro-final">Cuadro final</a>
+    <a href="#repaso">Autoevaluación</a>
+    <a href="#unidades">Unidades 17–19</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 1. VIDA Y OBRAS -->
+  <div class="section-header" id="vida">
+    <span class="section-number">01</span>
+    <h2>Vida y obras principales</h2>
+  </div>
+
+  <p>Rudolf von Ihering (1818–1892) es sin duda uno de los juristas más famosos de la historia. Sin embargo, su influjo resulta problemático por la dificultad de comprensión de su pensamiento: dotado de una gran estimación de sí mismo, era extraordinariamente impresionable, voluble y al mismo tiempo sincero, lo que explica que se nos muestre en una <strong>evolución constante, con frecuentes exageraciones y unilateralidades</strong>.</p>
+
+  <div class="obras-grid">
+    <div class="obra-card">
+      <div class="obra-year">1852–1865</div>
+      <div class="obra-title">Geist des römischen Rechts</div>
+      <div class="obra-subtitle">El espíritu del Derecho romano en las diversas fases de su desarrollo (4 vols.)</div>
+    </div>
+    <div class="obra-card">
+      <div class="obra-year">1872</div>
+      <div class="obra-title">Der Kampf ums Recht</div>
+      <div class="obra-subtitle">La lucha por el Derecho — su mayor éxito de público</div>
+    </div>
+    <div class="obra-card">
+      <div class="obra-year">1877–1883</div>
+      <div class="obra-title">Der Zweck im Recht</div>
+      <div class="obra-subtitle">El fin en el Derecho (2 vols.) — obra principal de madurez</div>
+    </div>
+    <div class="obra-card">
+      <div class="obra-year">1884</div>
+      <div class="obra-title">Scherz und Ernst in der Jurisprudenz</div>
+      <div class="obra-subtitle">Jurisprudencia en broma y en serio</div>
+    </div>
+  </div>
+
+  <div class="quote">
+    Sus libros encierran un encanto personal único, unido a la pujanza de las ideas y al vigor sugestivo de sus perspectivas, les asegura una larga vida.
+  </div>
+
+  <!-- 2. ESPÍRITU DEL DERECHO ROMANO -->
+  <div class="section-header" id="espiritu">
+    <span class="section-number">02</span>
+    <h2>El espíritu del Derecho romano</h2>
+  </div>
+
+  <p>La primera gran obra de Ihering enlaza con el programa de Savigny, pero lo supera. No es una exposición ni historia del Derecho romano: es una <strong>crítica histórico-filosófica</strong>, una filosofía de la historia que tiene por objeto «separar lo pasajero y puramente romano de lo permanente y general».</p>
+
+  <div class="highlight-box key">
+    <span class="box-label">Idea central</span>
+    <h3>El instrumento: telescopio, no lupa</h3>
+    <p>Ihering no quiere estudiar los detalles de las instituciones romanas sino <em>el conjunto</em>, en sus diversas fases. No necesita la lupa del detalle sino el telescopio de la visión global, para extraer de Roma lo que tiene validez universal.</p>
+  </div>
+
+  <p>El propósito de Ihering era proporcionar, a través de la exposición de la evolución del Derecho romano, elementos para una <strong>"teoría natural del Derecho"</strong>, es decir, para una filosofía del Derecho. Para evitar el círculo vicioso de empezar sin fundamentos, Ihering resuelve que «se puede partir de verdades simples, indiscutibles, y conformarse con resultados sencillos».</p>
+
+  <div class="section-header">
+    <span class="section-number">02a</span>
+    <h2>Ihering y la Escuela Histórica</h2>
+  </div>
+
+  <p>Ihering está en <strong>armonía parcial</strong> con la Escuela Histórica de Savigny, pero también la supera en una dirección «realista»:</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Aspecto</th>
+        <th>Escuela Histórica (Savigny)</th>
+        <th>Ihering</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="aspect">Origen del Derecho</td>
+        <td>Producto del espíritu del pueblo, evolución orgánica</td>
+        <td>Coincide, pero añade: también nace de la <strong>fuerza y el poder</strong></td>
+      </tr>
+      <tr>
+        <td class="aspect">Función del Derecho</td>
+        <td>Expresión de la cultura del pueblo</td>
+        <td>Su función es su <strong>realización</strong>; lo que no se realiza no es Derecho</td>
+      </tr>
+      <tr>
+        <td class="aspect">Derecho romano</td>
+        <td>Se ha hecho alemán; estudiar sus detalles</td>
+        <td>Estudiar el conjunto; separar lo romano de lo universal</td>
+      </tr>
+      <tr>
+        <td class="aspect">Carácter nacional</td>
+        <td>Cada pueblo tiene su Derecho propio</td>
+        <td>La ciencia jurídica tiene carácter <strong>universal</strong></td>
+      </tr>
+      <tr>
+        <td class="aspect">Formulación</td>
+        <td>La regla es la fuente del Derecho</td>
+        <td>La regla expresa brevemente lo que la realidad es; se saca del Derecho, no al revés</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight-box concept">
+    <span class="box-label">Concepto clave</span>
+    <h3>Fuerza, utilidad y egoísmo como motores del Derecho romano</h3>
+    <p>Lo que ante todo configura el Derecho es el <strong>sentido de la utilidad</strong>. El motor de la utilidad es el <strong>egoísmo</strong>. Pero Ihering eleva este egoísmo desde sus formas más ruines hacia las más grandiosas: el «triunfo de la idea de utilidad» del mundo romano, donde todas las fuerzas intelectuales y morales están al servicio de los fines colectivos. La religión cooperó transformando los preceptos del Derecho en preceptos divinos.</p>
+  </div>
+
+  <div class="quote">
+    Todo el mundo romano podemos describirlo como «el triunfo de la idea de utilidad»; todo en él, todas las fuerzas intelectuales y morales que en él actúan están al servicio de los fines, determinadas y configuradas por ellos.
+    <span class="quote-attr">— Ihering, Geist des römischen Rechts</span>
+  </div>
+
+  <!-- LA LIBERTAD EN ROMA -->
+  <div class="section-header">
+    <span class="section-number">02b</span>
+    <h2>La libertad y el Derecho en Roma</h2>
+  </div>
+
+  <p>Al analizar las XII Tablas, Ihering valora la libertad no por el impulso que pueda suponer para la producción material, sino por su <strong>significación moral</strong>: el aspecto de actitud o disposición de ánimo que supone.</p>
+
+  <div class="highlight-box">
+    <span class="box-label">Idea importante</span>
+    <h3>La libertad como «amplio marco»</h3>
+    <p>El Derecho romano concibe la libertad como un marco dentro del cual cabe hacer lo bueno y lo malo. No debe evitarse solo el forzar a hacer algo malo, sino incluso el <em>forzar a hacer algo bueno</em>, porque en este caso se cierra también la posibilidad de elegir lo contrario por propio impulso. La amplitud de libertad solo tiene perspectiva de dar buenos resultados si hay <strong>usos sociales</strong> eficaces como contrapeso.</p>
+  </div>
+
+  <p>La «independencia de la forma» es clave: cuando el Derecho adquiere forma legal se desprende de los usos sociales y se hace algo peculiar suyo, calculable lógicamente. «De un asunto de sentimiento el Derecho pasa a convertirse en objeto de conocimiento.»</p>
+
+  <!-- 3. EVOLUCIÓN INTELECTUAL -->
+  <div class="section-header" id="evolucion">
+    <span class="section-number">03</span>
+    <h2>Evolución intelectual de Ihering</h2>
+  </div>
+
+  <p>Ihering atraviesa una transformación radical que él mismo confiesa con honestidad. Su trayectoria puede dividirse en tres grandes etapas:</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1852–1865 · PRIMERA ETAPA</div>
+      <div class="timeline-title">Jurisprudencia de conceptos</div>
+      <div class="timeline-desc">Ihering elabora el sistema jurídico partiendo de conceptos a través de conceptos jurídicos, siguiendo a J. F. Puchta. El método: historia natural aplicada al Derecho, clasificación de «cuerpos jurídicos» como si fueran cuerpos de la Historia Natural. La ciencia jurídica es «ciencia natural en el ámbito cultural».</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1865 · GIRO CRÍTICO</div>
+      <div class="timeline-title">Ruptura con la lógica formal</div>
+      <div class="timeline-desc">En el vol. IV de <em>Geist</em> (1865) Ihering ataca su propia posición anterior: «Libraémonos de los cepos en los que la falsa ilusión nos ha hecho caer.» Todo el culto a la lógica que quiere convertir la ciencia del Derecho en una matemática jurídica es un extravío basado en desconocer la esencia del Derecho. Ihering confiesa: «Por mi parte, no quiero de ningún modo declararme inocente de este reproche.»</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1872 · SEGUNDA ETAPA</div>
+      <div class="timeline-title">La lucha por el Derecho</div>
+      <div class="timeline-desc">Nueva toma de postura frente a la Escuela Histórica. Ésta le parece «romántica»: se basa en una falsa idealización del pasado, como si el Derecho se formara sin dolor, sin esfuerzo, como una planta del campo. La realidad nos muestra lo contrario: el Derecho se conquista con lucha. El cambio real solo puede lograrse a costa de intervenciones muy sensibles en derechos e intereses privados existentes.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">1877–1883 · TERCERA ETAPA</div>
+      <div class="timeline-title">El fin en el Derecho — teleología</div>
+      <div class="timeline-desc">La gran obra de madurez. «El fin es el creador de todo el Derecho.» Ya no los conceptos ni la lógica, sino la finalidad explica el origen, el desarrollo y el contenido del Derecho. El Derecho subjetivo como «interés jurídicamente protegido» y el Derecho objetivo como condición de vida de la sociedad.</div>
+    </div>
+  </div>
+
+  <div class="highlight-box key">
+    <span class="box-label">Ruptura fundamental</span>
+    <h3>De la lógica al fin</h3>
+    <p>El giro de Ihering puede resumirse así: en la primera etapa el concepto <em>crea</em> el Derecho desde la lógica. En la segunda y tercera etapa el <strong>fin</strong> crea el Derecho desde la realidad social. «El concepto se arroga el papel de demiurgo, se atribuye haber hecho el mundo del Derecho y ser él el que lo rige» — y eso es la ilusión de la que hay que liberarse.</p>
+  </div>
+
+  <!-- JURISPRUDENCIA DE CONCEPTOS -->
+  <div class="section-header">
+    <span class="section-number">03a</span>
+    <h2>La jurisprudencia de conceptos</h2>
+  </div>
+
+  <p>En la primera etapa, Ihering desarrolla un método que puede resumirse así:</p>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Simplificación cuantitativa del material jurídico</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          La transformación de normas jurídicas en <strong>conceptos jurídicos</strong> permite reducir la repetición: los elementos simples de los conceptos se combinan como el alfabeto, dando lugar a compuestos o productos más amplios. La realidad jurídica pierde su carácter orgánico: «La ciencia del Derecho no establece organismos, como tampoco lo hace la química orgánica, sino que los disuelve.»
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Simplificación cualitativa — «construcción jurídica»</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Mediante el orden interno, la simetría, la unidad del objeto. Los conceptos e instituciones jurídicas se configuran como <strong>«cuerpos jurídicos»</strong> — una metáfora tomada de la Historia Natural (Linneo). «El Derecho es cualitativamente simple, si está como sacado de una fundición, si sus partes están claramente limitadas y separadas y, sin embargo, se reúnen armónicamente en una unidad.»
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Las tres leyes de la construcción jurídica</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Ihering establece: <strong>a)</strong> Ley de correspondencia con la materia positiva; <strong>b)</strong> Ley de no contradicción («un concepto no tolera ninguna excepción, de la misma manera que un cuerpo no puede negarse, ni ser excepcionalmente algo distinto de lo que es»); <strong>c)</strong> Ley de la belleza (recomendable en la medida de lo posible).
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>La productividad de la ciencia jurídica superior</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Ihering defiende que la jurisprudencia superior es <strong>creadora o productiva</strong>: «Si hemos adoptado la representación de los cuerpos jurídicos… tenemos que completar de alguna manera lo que nos falta. El material para este complemento nos lo proporciona en parte el mismo cuerpo en particular, su naturaleza y su dialéctica interior.» La analogía no es adivinación: es comprensión desde los principios superiores.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. EL FIN EN EL DERECHO -->
+  <div class="section-header" id="fin">
+    <span class="section-number">04</span>
+    <h2>El fin en el Derecho — Der Zweck im Recht</h2>
+  </div>
+
+  <p>La gran obra de la madurez de Ihering (1877–1883). Su punto de partida es la nueva concepción de los derechos subjetivos como <strong>«intereses jurídicamente protegidos»</strong>, que aparece ya en el volumen III de <em>Espíritu del Derecho romano</em>.</p>
+
+  <div class="concept-map">
+    <div class="concept-map-title">Mapa conceptual — El fin en el Derecho</div>
+    <div class="concept-center">EL FIN ES EL CREADOR DE TODO EL DERECHO</div>
+    <div class="concept-branches">
+      <div class="concept-branch">
+        <div class="concept-branch-title">Derecho subjetivo</div>
+        <p>«Intereses jurídicamente protegidos». Elemento sustancial = utilidad/bien/valor. Elemento formal = la protección jurídica como medio.</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">Derecho objetivo</div>
+        <p>Asegurar las «condiciones de vida de la sociedad». El fin social es también jurídico; los tres órdenes normativos (usos, moral, Derecho) nacen de la finalidad.</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">La sociedad</div>
+        <p>«Cooperación para fines comunes». Nivel anterior e independiente del Estado. Móviles egoístas que producen resultados sociales: «vida humana y vida en sociedad son términos equivalentes».</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">El Estado</div>
+        <p>«Único poseedor del poder de coacción social». Junto con la norma, la coacción constituye el concepto de Derecho. «El poder estatal necesita el Derecho y el Derecho el poder estatal.»</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box concept">
+    <span class="box-label">Definición esencial</span>
+    <h3>Los dos elementos del derecho subjetivo</h3>
+    <p><strong>Sustancial</strong> (el primero): utilidad, ventaja, ganancia, bien, valor, disfrute, pero sobre todo «interés», en cuanto que así se expresa lo mismo, el valor o el bien, pero en cuanto está «en especial relación con los fines y relaciones del sujeto». Este primer elemento «en el que reside el fin práctico» es el sustancial.</p>
+    <p style="margin-top: 0.5rem;"><strong>Formal</strong> (el segundo): «que se relaciona con aquel fin simplemente como medio», es decir, la protección jurídica. «El primero es la pepita, el grano; el segundo, la cáscara protectora.»</p>
+  </div>
+
+  <!-- LA LUCHA POR EL DERECHO -->
+  <div class="section-header">
+    <span class="section-number">04a</span>
+    <h2>La lucha por el Derecho</h2>
+  </div>
+
+  <p>Esta pequeña obra (conferencia en Viena, 1872) marcó una nueva toma de postura. Su tesis central:</p>
+
+  <div class="key-idea">
+    <div class="key-idea-num">1</div>
+    <div class="key-idea-text"><strong>Los titulares de un derecho lesionado tienen la obligación de defenderlo enérgicamente.</strong> La lesión del derecho subjetivo lesiona también la personalidad de su titular; y lesiona el orden jurídico general.</div>
+  </div>
+  <div class="key-idea">
+    <div class="key-idea-num">2</div>
+    <div class="key-idea-text"><strong>Solidaridad entre el derecho subjetivo y el objetivo.</strong> El egoísta que no defiende su derecho cede a la comodidad a costa del interés común; es como el «cobarde que huye del campo de batalla».</div>
+  </div>
+  <div class="key-idea">
+    <div class="key-idea-num">3</div>
+    <div class="key-idea-text"><strong>Los derechos adquiridos por trabajo o herencia son trozos de nuestra personalidad.</strong> «El golpe que se dirige contra ellos me hiere a mí mismo.» Por eso la lucha por ellos es también lucha por la dignidad personal.</div>
+  </div>
+
+  <div class="highlight-box key">
+    <span class="box-label">Crítica al argumento</span>
+    <h3>Límites de la tesis de Ihering</h3>
+    <p>La crítica que puede hacerse: <em>no parece que la lesión de un derecho sea inherentemente lesión de la personalidad</em> — hay derechos renunciables. El propio Ihering reconoce que, cuando la injusticia o el azar es el fundamento del derecho, este queda reducido a un mero «interés». Y no siempre permitir una lesión es deshonroso (ej.: no exigir el pago de una deuda a alguien en apuros económicos).</p>
+  </div>
+
+  <!-- MORAL Y SOCIEDAD -->
+  <div class="section-header">
+    <span class="section-number">04b</span>
+    <h2>Moral, sociedad y egoísmo</h2>
+  </div>
+
+  <p>El <em>Zweck im Recht</em> no se limita al Derecho: abarca toda la vida moral en sentido amplio — usos sociales, Moral y Derecho. Los tres órdenes normativos nacen y se explican por la finalidad, por el fin.</p>
+
+  <p>El momento decisivo del tránsito del egoísmo individual a la moral es comprender que <strong>«la conservación del individuo está condicionada por la de la sociedad»</strong>. La moral no es más que la transformación del egoísmo en una forma más elevada: el egoísmo de la sociedad.</p>
+
+  <div class="quote">
+    El mismo impulso de autoconservación que la voluntad de realizarlo, es producto de la historia, de la vida histórica, de la sociedad.
+    <span class="quote-attr">— Ihering, Der Zweck im Recht, vol. III (inacabado)</span>
+  </div>
+
+  <p>Ihering coincide con Bentham y Mill en la importancia de la utilidad, pero se diferencia de ellos al referir la utilidad más bien a la «sociedad» y al Derecho que a la moral en general. Además, coincide con Mill (más que con Bentham) en reconocer el <strong>doble aspecto de la moral: objetivo y subjetivo</strong>, colocándose en línea con Kant en los motivos de la acción.</p>
+
+  <!-- CONCEPTO DE DERECHO -->
+  <div class="section-header">
+    <span class="section-number">05</span>
+    <h2>Concepto de Derecho: norma, coacción y Estado</h2>
+  </div>
+
+  <div class="concept-map">
+    <div class="concept-map-title">Definición de Derecho en Ihering</div>
+    <div class="concept-center">DERECHO = NORMA + COACCIÓN ESTATAL</div>
+    <div class="concept-branches">
+      <div class="concept-branch">
+        <div class="concept-branch-title">Tesis central</div>
+        <p>«El Estado es la única fuente del Derecho, porque las normas que no pueden ser impuestas coactivamente por quien las establece no son jurídicas.»</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">Consecuencia</div>
+        <p>«La coacción puesta en ejecución por el Estado constituye el criterio absoluto del Derecho; una norma jurídica sin coacción es una contradicción en sí misma, un fuego que no arde, una luz que no alumbra.»</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="box-label">Nota crítica</span>
+    <h3>La tensión entre forma y contenido</h3>
+    <p>Ihering se concentra en los «momentos meramente formales» del Derecho, que no dicen nada de su contenido. Por eso no aparece su conexión con la moral, porque esta conexión no está en los elementos formales, sino precisamente en el contenido. El contenido es también el que pone de manifiesto la <strong>dimensión social</strong>: «solo gracias al contenido nos enteramos de para qué sirve el Derecho», de cuál es su fin, de cuál es su finalidad.</p>
+  </div>
+
+  <p>El fin del Derecho es «<strong>asegurar las condiciones de vida de la sociedad</strong>». Este concepto es muy relativo, porque lo es también el de la vida. «Pero la vida no es solo la existencia física; incluso el más pobre e insignificante pide a la vida algo más que su mera conservación, quiere bienestar, no solo existir.» Los bienes e ideales abarcan todo lo que constituye la meta de las luchas y esfuerzos humanos: honra, amor, profesión, religión, arte, ciencia.</p>
+
+  <!-- CONCEPTOS CLAVE -->
+  <div class="section-header" id="conceptos">
+    <span class="section-number">06</span>
+    <h2>Conceptos clave para el examen</h2>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Jurisprudencia de conceptos vs. jurisprudencia de intereses</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          La <strong>jurisprudencia de conceptos</strong> (primera etapa de Ihering) parte de que los conceptos jurídicos tienen vida propia y pueden generar nuevo Derecho por dialéctica interna — como la lógica puede producir nuevas verdades. La <strong>jurisprudencia de intereses</strong> (segunda y tercera etapa) sostiene que el Derecho debe interpretarse y crearse atendiendo a los intereses reales, fines y necesidades sociales que está llamado a satisfacer.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>Derecho consuetudinario (Sitte) y su relación con la Moral</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          El Derecho consuetudinario se presenta en forma de uso o costumbre <em>(Sitte)</em>, y en esa forma también la Moral. No es posible diferenciarlos exteriormente; es cuestión de diferenciarlos en cada caso por el tipo de obligación exigida. La diferencia es solo gradual, por la distinta fuerza del sentimiento de obligación. «Le falta todavía al Derecho la firmeza y dureza que constituyen su esencia y lo diferencian de la Moral.»
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>La extensión analógica y los límites de la ciencia inferior</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          La extensión analógica solo puede realizarse correctamente mediante el tacto o la adivinación instintiva de la significación verdadera de la norma — pero no se puede <em>comprender</em>. Comprender implica conocer los principios superiores. «La extensión analógica no es otra cosa que la respuesta a la cuestión de si una norma jurídica, que históricamente ha aparecido primero en una especie particular, pertenece a la especie o al género.» Solo desde la ciencia jurídica superior puede responderse correctamente a esa pregunta.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>La teoría del origen del Derecho: fuerza, botín y reconocimiento</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Ihering propone una visión dura pero no pesimista del origen del Derecho. Empieza con el reconocimiento de lo que corresponde a los compañeros del círculo social: «Las cosas arrebatadas al enemigo eran las que se consideraban más propias.» Así nace el Derecho de propiedad: primero respecto a los compañeros; contra los de fuera puede ejercerse libremente la fuerza. El botín «ya no es objeto de botín para los compañeros, sino jurídicamente intocable». La fuerza, gradualmente, se transforma en Derecho: el contorno social no permanece indiferente ante el conflicto, sino que apoya o no la reacción particular — es el sistema de «autoayuda», también perteneciente al Derecho.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">· · ·</div>
+
+  <!-- RESUMEN VISUAL FINAL -->
+  <div class="section-header">
+    <span class="section-number">07</span>
+    <h2>Síntesis: las tres fases del pensamiento de Ihering</h2>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Aspecto</th>
+        <th>Fase I: Conceptualismo</th>
+        <th>Fase II–III: Teleología</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="aspect">Método</td>
+        <td>Historia Natural; clasificación de cuerpos jurídicos</td>
+        <td>Finalismo; explicación histórico-racional</td>
+      </tr>
+      <tr>
+        <td class="aspect">Motor del Derecho</td>
+        <td>El concepto y su dialéctica interna</td>
+        <td>El fin, el interés, la necesidad social</td>
+      </tr>
+      <tr>
+        <td class="aspect">Derecho subjetivo</td>
+        <td>Definido por estructura lógica</td>
+        <td>«Interés jurídicamente protegido»</td>
+      </tr>
+      <tr>
+        <td class="aspect">Ciencia jurídica</td>
+        <td>Productiva por lógica interna de conceptos</td>
+        <td>Productiva por comprensión de fines sociales</td>
+      </tr>
+      <tr>
+        <td class="aspect">Relación con Moral</td>
+        <td>Separada; forma vs. contenido</td>
+        <td>Egoísmo → sociedad → moral (progresión unitaria)</td>
+      </tr>
+      <tr>
+        <td class="aspect">Obra representativa</td>
+        <td><em>Geist</em> vols. I–III (1852–58)</td>
+        <td><em>Zweck im Recht</em> (1877–83)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- AUTOEVALUACIÓN -->
+  <div class="repaso" id="repaso">
+    <h3>🔍 Autoevaluación — Toca «revelar» para ver la respuesta</h3>
+    <div class="repaso-q">
+      <div class="q">Pregunta 1</div>
+      ¿Qué metáfora usa Ihering para describir el método de su primera gran obra frente al detallismo?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Ihering dice que no necesita la lupa (para el detalle) sino el <strong>telescopio</strong> (para la visión global), porque su objetivo no es exponer el Derecho romano sino criticarlo filosófico-históricamente para separar lo puramente romano de lo permanente y universal.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 2</div>
+      ¿Cuáles son los dos elementos de la definición de derecho subjetivo como «interés jurídicamente protegido»?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">El elemento <strong>sustancial</strong> (la pepita, el grano): la utilidad, el bien, el valor, el interés como fin práctico. El elemento <strong>formal</strong> (la cáscara protectora): la protección jurídica como medio. «El primero es la pepita, el grano; el segundo, la cáscara protectora.»</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 3</div>
+      ¿Por qué Ihering critica la Escuela Histórica en su segunda etapa?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Porque le parece «romántica»: se basa en una falsa idealización del pasado según la cual el Derecho se forma sin dolor ni esfuerzo, «como una planta del campo». La realidad muestra lo contrario: el cambio jurídico solo se puede lograr a costa de intervenciones muy sensibles en los derechos e intereses privados existentes. Por eso el Derecho requiere <strong>lucha</strong>.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 4</div>
+      ¿Qué diferencia Ihering entre ciencia jurídica «superior» e «inferior»?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">La ciencia jurídica <strong>inferior</strong> se encarga de la interpretación jurídica: conoce las normas y opera solo con ellas, pero no puede comprender el fundamento ni realizar correctamente la extensión analógica. La ciencia jurídica <strong>superior</strong> construye el sistema, procede por el método de la Historia Natural, clasifica los «cuerpos jurídicos» y es la única que puede ser realmente productiva o creadora de nuevo Derecho.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 5</div>
+      ¿Qué entiende Ihering por «condiciones de vida de la sociedad» como fin del Derecho?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Es un concepto relativo, porque también lo es el de vida. No se limita a la existencia física (comer, beber, habitación), sino que abarca todo lo que el ser humano persigue: bienestar, bienes inmateriales e ideales — honra, amor, profesión, religión, arte, ciencia. Es una cuestión de <strong>educación nacional e individual</strong>: cada uno tiene su propio ideal de vida.</div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 8: DERECHO PÚBLICO Y LIBERTAD EN ROMA -->
+  <div class="section-header" id="derecho-publico">
+    <span class="section-number">08</span>
+    <h2>Derecho público romano y la libertad del funcionario</h2>
+  </div>
+
+  <p>Lo que se ha dicho sobre la libertad en el Derecho privado vale con mayor razón para el <strong>Derecho público</strong>. En él, las competencias de los individuos tienen el carácter de mera administración y han de moverse a la luz de la más completa publicidad, expuestas en cada uno de sus pasos al control y la crítica del mundo circundante, y de los sucesores, contrapesadas por influjos y consideraciones de todo tipo.</p>
+
+  <div class="highlight-box concept">
+    <span class="box-label">Institución romana clave</span>
+    <h3>El poder invisible del espíritu republicano</h3>
+    <p>El funcionario público romano se veía rodeado por un <strong>poder invisible</strong>, que no le impedía el bien, pero le retenía de cualquier paso hacia el mal. Lo mejor de la constitución política romana estaba en ese poder invisible y en el espíritu de <em>amor a la patria, autorrenuncia, respeto por la tradición</em>, y otras cualidades morales que se podían presuponer con razón en los magistrados romanos. Este espíritu no puede ser conjurado por las leyes: es más que el pueblo y el tiempo mismos. Cuando ese espíritu es bueno, la legislación encuentra fácil su misión; así era en los buenos tiempos en que floreció la libertad en el Estado romano.</p>
+  </div>
+
+  <!-- SECCIÓN 9: DERECHO CONSUETUDINARIO VS LEGISLACIÓN -->
+  <div class="section-header" id="costumbre-ley">
+    <span class="section-number">09</span>
+    <h2>Derecho consuetudinario vs. legislación — el debate con la Escuela Histórica</h2>
+  </div>
+
+  <p>A comienzos del segundo volumen de <em>Espíritu del Derecho romano</em>, Ihering se distancia claramente de la Escuela Histórica. El punto de la polémica es el <strong>valor de la legislación para el Derecho</strong> en relación con el papel del Derecho consuetudinario, ese «niño mimado de la Escuela Histórica».</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Criterio</th>
+        <th>Derecho consuetudinario (Sitte)</th>
+        <th>Legislación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="aspect">Forma</td>
+        <td>Uso, costumbre, gradual e interna</td>
+        <td>Norma escrita, exclusiva y formal</td>
+      </tr>
+      <tr>
+        <td class="aspect">Firmeza</td>
+        <td>Le falta «firmeza y dureza» que diferencian el Derecho de la Moral</td>
+        <td>Aporta firmeza, uniformidad, independencia y calculabilidad lógica</td>
+      </tr>
+      <tr>
+        <td class="aspect">Distinción con la Moral</td>
+        <td>Difícil de diferenciar exteriormente; solo gradual (fuerza del sentimiento de obligación)</td>
+        <td>Forma exclusiva del Derecho: «lo que es uso social no es ya Derecho, pero lo que es ley sí lo es»</td>
+      </tr>
+      <tr>
+        <td class="aspect">Ventaja principal</td>
+        <td>Raíces profundas en la vida del pueblo; legitimidad histórica</td>
+        <td>La justicia «pasa de ser asunto de sentimiento a objeto de conocimiento, calculable lógicamente»</td>
+      </tr>
+      <tr>
+        <td class="aspect">Inconveniente</td>
+        <td>No permite la independización del Derecho; demasiado ligado al azar subjetivo</td>
+        <td>Puede herir intereses establecidos al cambiar; requiere intervención consciente</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="quote">
+    En la medida en que un pueblo experimenta la necesidad de la justicia, es decir, de un trato uniforme, sentirá el impulso a liberarse del azar de la justicia meramente individual, a sacar cada vez más la justicia de la esfera de la opinión subjetiva… El medio para esto es el Derecho.
+    <span class="quote-attr">— Ihering, Geist des römischen Rechts, vol. II</span>
+  </div>
+
+  <div class="highlight-box key">
+    <span class="box-label">Punto crítico</span>
+    <h3>La «independencia en la forma» como conquista del Derecho</h3>
+    <p>Con la «independencia de la forma», el Derecho consigue su peculiaridad. La forma en que antes se manifestaba — los usos sociales — databa mucho de ser peculiar suya. <strong>La ley, en cambio, es la forma exclusiva del Derecho.</strong> Lo que es uso social no es ya por eso Derecho, pero lo que es ley sí lo es. El paso de la interioridad subjetiva a la exterioridad objetiva le da al Derecho uniformidad, independencia, seguridad y calma.</p>
+  </div>
+
+  <!-- SECCIÓN 10: EL FIN EN EL DERECHO — SOCIEDAD, ESTADO, MORAL -->
+  <div class="section-header" id="zweck-sociedad">
+    <span class="section-number">10</span>
+    <h2>El fin en el Derecho: sociedad, Estado y los tres órdenes normativos</h2>
+  </div>
+
+  <p>El <em>Zweck im Recht</em> no se limita al Derecho sino que abarca toda la vida moral en sentido amplio. Para Ihering, <strong>los tres órdenes normativos</strong> — usos sociales, Moral y Derecho — nacen y se explican por la finalidad, por el fin.</p>
+
+  <div class="concept-map">
+    <div class="concept-map-title">Los tres escalones normativos en Ihering</div>
+    <div class="concept-center">EL FIN ES EL CREADOR DE TODA LA VIDA MORAL</div>
+    <div class="concept-branches">
+      <div class="concept-branch">
+        <div class="concept-branch-title">1. Sociedad (nivel base)</div>
+        <p>Cooperación para fines comunes con móviles egoístas. «Una cooperación para fines comunes, en la que cada uno, al actuar por los demás, actúa también por él.» Anterior e independiente del Derecho y del Estado.</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">2. Derecho (nivel medio)</div>
+        <p>Coacción estatal al servicio de fines colectivos. Móviles egoístas pero el poder se impone psicológicamente a la voluntad. Estado = único poseedor del poder de coacción social.</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">3. Moral (nivel superior)</div>
+        <p>Trasciende el egoísmo hacia el desinterés. Nace de la comprensión de que «la conservación del individuo está condicionada por la de la sociedad». El sentimiento del deber y el amor: «la prosa y la poesía del espíritu moral».</p>
+      </div>
+      <div class="concept-branch">
+        <div class="concept-branch-title">El egoísmo como motor</div>
+        <p>Los dos resortes del egoísmo (ventajas/recompensas + coacción) son insuficientes para la subsistencia de la sociedad. Es imprescindible contar con otros dos que no son egoístas: el sentimiento del deber y el amor.</p>
+      </div>
+    </div>
+  </div>
+
+  <p>Lo que Ihering pretende es una <strong>explicación histórico-racional de la evolución del mundo moral</strong>, en la que a veces cuenta con la confirmación histórica. El hilo conductor es el fin: con cualquier indigencia que socorre, no hace más que preparar el terreno en el que se elevará una nueva necesidad — un nuevo fin. «El fin tiene en realidad la capacidad que Hegel, en su método dialéctico, atribuyó falsamente al concepto: da origen continuamente a otro nuevo (fin), es el <em>perpetuum mobile</em> de la historia universal.»</p>
+
+  <!-- SECCIÓN 11: IHERING Y EL POSITIVISMO / ESTADO -->
+  <div class="section-header" id="estado-coaccion">
+    <span class="section-number">11</span>
+    <h2>Estado, coacción y el positivismo jurídico de Ihering</h2>
+  </div>
+
+  <p>Ihering no siente ninguna inhibición en destacar el papel del poder y del Estado. Sus afirmaciones más radicales:</p>
+
+  <div class="accordion">
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>«El poder puede en caso necesario existir sin el Derecho»</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Ihering afirma que «el Derecho sin el poder es un nombre vacío sin ninguna realidad». Estado y Derecho están en una relación de implicación y condicionamiento mutuo: «El poder estatal necesita el Derecho y el Derecho el poder estatal.» Ambos conceptos, Estado y Derecho, están en relación de condicionamiento mutuo.
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>El Estado como único poseedor del poder de coacción</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          En último término, como suprema garantía del cumplimiento del Derecho, se impone la necesidad del Estado en cuanto «único poseedor del poder de coacción social», en cuanto tiene <strong>monopolio absoluto del derecho de coacción</strong>. Una norma jurídica sin coacción es «una contradicción en sí misma, un fuego que no arde, una luz que no alumbra».
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <button class="accordion-trigger" onclick="toggleAccordion(this)">
+        <span>La tensión: positivismo formal vs. contenido social</span>
+        <span class="icon">+</span>
+      </button>
+      <div class="accordion-body">
+        <div class="accordion-body-inner">
+          Las afirmaciones más radicales de Ihering sobre el Estado y la coacción están condicionadas por el deseo de excluir la aspiración de los usos sociales y la moral a ser calificados de Derecho. En el contexto de su exposición están algo alegadas, y el método de tratar los aspectos por separado determina que la preocupación se concentre en lo que él llama «los momentos meramente formales, que no nos dicen nada respecto del contenido del Derecho». Por eso no aparece la conexión con la moral: esta conexión no está en los elementos formales, sino en el contenido.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <span class="box-label">Paradoja central</span>
+    <h3>El contenido revela la dimensión social que la forma oculta</h3>
+    <p>El contenido es lo que pone de manifiesto la dimensión social (en sentido amplio, incluyendo lo estatal), porque «<em>solo gracias al contenido nos enteramos de para qué sirve el Derecho</em>», de cuál es su fin, de cuál es su finalidad; y esta desde luego es social; pero no todos los fines sociales son también jurídicos. El fin del Derecho es «asegurar las condiciones de vida de la sociedad».</p>
+  </div>
+
+  <!-- SECCIÓN 12: IHERING Y LA MORAL — BENTHAM, MILL, KANT -->
+  <div class="section-header" id="moral-comparada">
+    <span class="section-number">12</span>
+    <h2>Ihering frente a Bentham, Mill y Kant: la moral y la utilidad</h2>
+  </div>
+
+  <p>En su análisis de la moral, Ihering opta primero por los datos del lenguaje corriente y luego por sus propias conclusiones. Estas no coinciden exactamente con ninguna de las doctrinas anteriores:</p>
+
+  <div class="key-idea">
+    <div class="key-idea-num">1</div>
+    <div class="key-idea-text"><strong>Frente a Bentham:</strong> Ihering es consciente (como Mill) de la diferencia entre el aspecto <em>objetivo</em> y el <em>subjetivo</em> de la moral. Bentham ignora los motivos; Ihering (con Mill) los coloca en línea con Kant: lo que importa es la actitud o disposición de ánimo del sujeto.</div>
+  </div>
+  <div class="key-idea">
+    <div class="key-idea-num">2</div>
+    <div class="key-idea-text"><strong>Frente a Mill:</strong> Ihering coincide en el doble aspecto, pero difiere al referir la utilidad más bien a la «sociedad» y al Derecho que a la moral en general. Además, Ihering proclama que la sociedad es el fin de las normas morales: «el bien de la sociedad» como fin supraindividual o supraindividualista.</div>
+  </div>
+  <div class="key-idea">
+    <div class="key-idea-num">3</div>
+    <div class="key-idea-text"><strong>Frente al individualismo:</strong> Ihering defiende que la teoría social «deja espacio para el individuo; lo individualista, en cambio, no lo deja para la sociedad; porque todo abarca a la parte, mientras que la parte que quiere existir solo para sí excluye al todo». La respuesta al origen de la moral no puede ser lo originario: lo originario en el hombre es el egoísmo; ¿cómo ha podido surgir su contrario?</div>
+  </div>
+
+  <div class="quote">
+    El momento decisivo para el tránsito del egoísmo (individual) a la moral, el salto cualitativo a que lleva Ihering, es comprender que «la conservación del individuo está condicionada por la de la sociedad». Este es el punto decisivo de la aparición de la moral.
+    <span class="quote-attr">— Ihering, Der Zweck im Recht, vol. II</span>
+  </div>
+
+  <p>Tal vez fuera precisamente en esta identificación del egoísmo con la moral donde Ihering cifraba sus esperanzas de poder demostrar en el tercer volumen (que no llegó a publicar) que nadie puede decir que ha asegurado entonces sobre un fundamento tan firme la bandera del ideal moral. Y la teoría social posterior ha reconocido en esta obra, junto a exageraciones y unilateralidades exacerbadas, un pensamiento fundamental acertado — que podemos ver también como orientación de la ética de Ihering hacia el futuro.</p>
+
+  <!-- SECCIÓN 13: CUADRO RESUMEN COMPARATIVO FINAL -->
+  <div class="section-header" id="cuadro-final">
+    <span class="section-number">13</span>
+    <h2>Cuadro comparativo completo: Ihering en su contexto</h2>
+  </div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Tema</th>
+        <th>Posición de Ihering</th>
+        <th>Consecuencia o crítica</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="aspect">Origen del Derecho</td>
+        <td>Fuerza + reconocimiento social progresivo. Nace del egoísmo elevado a interés colectivo</td>
+        <td>Visión «dura» pero no pesimista: representa un progreso desde las condiciones más insoportables</td>
+      </tr>
+      <tr>
+        <td class="aspect">Esencia del Derecho</td>
+        <td>Norma + coacción estatal. El Estado tiene el monopolio de la coacción</td>
+        <td>Riesgo de positivismo formal: las afirmaciones más radicales están condicionadas por el contexto polémico</td>
+      </tr>
+      <tr>
+        <td class="aspect">Fin del Derecho</td>
+        <td>Asegurar las condiciones de vida de la sociedad (concepto relativo)</td>
+        <td>Relativismo: cada sociedad define sus propias condiciones de vida según su educación e ideales</td>
+      </tr>
+      <tr>
+        <td class="aspect">Derecho subjetivo</td>
+        <td>Interés jurídicamente protegido (elemento sustancial + formal)</td>
+        <td>Supera la definición meramente lógica; fundamenta la lucha por el Derecho</td>
+      </tr>
+      <tr>
+        <td class="aspect">Método jurídico</td>
+        <td>Historia Natural → después: teleología y finalismo social</td>
+        <td>El giro es el más significativo de su evolución: de la lógica al interés</td>
+      </tr>
+      <tr>
+        <td class="aspect">Libertad</td>
+        <td>Marco amplio donde cabe lo bueno y lo malo; los usos sociales son el contrapeso necesario</td>
+        <td>La libertad abstracta sin usos sociales fuertes es un «cuadro vacío» que se llena de limitaciones</td>
+      </tr>
+      <tr>
+        <td class="aspect">Moral</td>
+        <td>Transformación del egoísmo individual en egoísmo de la sociedad; necesita el salto cualitativo</td>
+        <td>Crítica: ¿cómo explica que ese salto ocurra? La voluntad de realizarlo es también producto de la historia</td>
+      </tr>
+      <tr>
+        <td class="aspect">Escuela Histórica</td>
+        <td>Compatible en lo histórico-evolutivo; incompatible en el carácter nacional del Derecho y en el romanticismo sin lucha</td>
+        <td>Ihering es más «realista»: el Derecho se conquista con esfuerzo y transformación consciente</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="divider">· · ·</div>
+
+  <!-- AUTOEVALUACIÓN AMPLIADA -->
+  <div class="repaso" id="repaso2">
+    <h3>🔍 Autoevaluación adicional — Preguntas de nivel avanzado</h3>
+    <div class="repaso-q">
+      <div class="q">Pregunta 6</div>
+      ¿Por qué Ihering considera insuficiente el argumento de que «el fin lesionado es solo un interés» para justificar no defender el propio derecho?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Ihering prefiere tomar como prototipos los derechos adquiridos por trabajo o herencia, que representan «un trozo de nuestra propia capacidad y de nuestro pasado». Hacerlos nuestros implica haberles estampado el sello de nuestra personalidad; atacarlos es atacar también esa personalidad. Sin embargo, él mismo reconoce la <strong>caricatura</strong> en que puede convertirse su postura si se interpreta que hay que iniciar un proceso por cualquier derecho en discusión, calificándola de «no poco frecuente» y afirmando que no ha indicado «con suficiente claridad los presupuestos imprescindibles» para que la afirmación del derecho sea una obligación.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 7</div>
+      ¿Qué papel juega la «autoayuda» (Selbsthülfe) en la teoría del origen del Derecho de Ihering?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">La «autoayuda» es el sistema por el cual el contorno social no permanece indiferente ante el conflicto, sino que apoya o no la reacción particular, según la considere justificada. Para Ihering, este sistema también <strong>pertenece al Derecho</strong>, aunque estemos acostumbrados a identificar al Derecho con el que está protegido por el juez o manejado por el Estado. Esta visión más amplia hace justicia a la verdadera esencia del Derecho, que exige «realización constante y segura» pero no necesariamente la intervención del Estado.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 8</div>
+      ¿Cómo explica Ihering que el concepto de «condiciones de vida de la sociedad» como fin del Derecho sea relativo, y por qué eso es problemático?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Es relativo porque el concepto de «vida» lo es: varía de unos a otros. No se reduce a la existencia física sino que abarca honra, amor, profesión, religión, arte, ciencia — todo lo que constituye la meta de las luchas humanas. La cuestión de las condiciones de vida es una cuestión de <strong>educación nacional e individual</strong>. El problema es que, después de haber esperado la solución respecto al fin del Derecho, se nos remite relativamente a la propia formación o educación de cada uno — sin dar una respuesta universal definitiva.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 9</div>
+      ¿En qué consiste la «independencia en la forma» que Ihering atribuye al Derecho legislado frente al consuetudinario?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Cuando el Derecho adquiere forma legal se desprende de la interioridad subjetiva de los usos sociales y se vuelve algo peculiar suyo: calculable lógicamente, medurable objetivamente. «De un asunto de sentimiento el Derecho pasa a convertirse en objeto de conocimiento.» La forma ley es <em>exclusiva</em> del Derecho: lo que es uso social no es ya por eso Derecho, pero lo que es ley sí. La independencia de la forma aporta firmeza, uniformidad, seguridad y calma, aunque puede herir intereses establecidos al cambiar.</div>
+    </div>
+    <div class="repaso-q">
+      <div class="q">Pregunta 10</div>
+      ¿Qué significa para Ihering que «el fin tiene la capacidad que Hegel atribuyó falsamente al concepto»?
+      <br><button class="reveal-btn" onclick="reveal(this)">Revelar respuesta</button>
+      <div class="a">Hegel atribuía al concepto la capacidad de generar dialécticamente nuevos contenidos — de dar origen continuamente a otro nuevo concepto. Ihering considera que eso es una atribución falsa: el concepto por sí solo no genera nada nuevo. Quien tiene realmente esa capacidad creadora es el <strong>fin</strong>: con cualquier necesidad que satisface, prepara el terreno para que surja una nueva necesidad, un nuevo fin. El fin es el verdadero <em>perpetuum mobile</em> de la historia universal — y de la historia del Derecho y de la moral.</div>
+    </div>
+  </div>
+
+  <!-- UNIDADES ADICIONALES -->
+  <div class="section-header" id="unidades">
+    <span class="section-number">+</span>
+    <h2>Unidades del curso (16–22)</h2>
+  </div>
+
+  <p>Acceso ordenado a todas las unidades del curso:</p>
+
+  <div class="embed-grid">
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 16</span>
+      <h3>Unidad 16 · Ihering</h3>
+      <p>Materiales y recursos de Ihering para la Unidad 16.</p>
+      <a href="https://drive.google.com/file/d/18dGla-Eu6NkUBKGwIqy5iQK7LQmUWoIa/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 17</span>
+      <h3>Unidad 17 · Kelsen</h3>
+      <p>Materiales y recursos de Kelsen para la Unidad 17.</p>
+      <a href="https://drive.google.com/file/d/1hQZBiOkvZjl30aHLDiCqpwDz-3edVExN/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 18</span>
+      <h3>Unidad 18</h3>
+      <p>Materiales y recursos de la Unidad 18.</p>
+      <a href="https://drive.google.com/file/d/1IN0jxai2n-nXikAMyo71ZvZyd8MYhlk_/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 19</span>
+      <h3>Unidad 19 · Hanna Arendt</h3>
+      <p>Materiales y recursos de Hanna Arendt para la Unidad 19.</p>
+      <a href="https://drive.google.com/file/d/1ekezbWbMb6kjWT8W4A1AWEeX-896izs7/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 20</span>
+      <h3>Unidad 20</h3>
+      <p>Materiales y recursos para la Unidad 20.</p>
+      <a href="https://drive.google.com/file/d/1pq9leHKQyNauchlBjbSDqrLRqwhpBo8c/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 21</span>
+      <h3>Unidad 21</h3>
+      <p>Materiales y recursos para la Unidad 21.</p>
+      <a href="https://drive.google.com/file/d/1521ak30h8N635te2-JZUyJEqFoCKfCpQ/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">UNIDAD 22</span>
+      <h3>Unidad 22</h3>
+      <p>Materiales y recursos para la Unidad 22.</p>
+      <a href="https://drive.google.com/file/d/1z_LggvKQWwzKs5aaUCJhhVTuSq8rFpGk/view?usp=drive_link" target="_blank">Acceder →</a>
+      <a href="https://drive.google.com/file/d/1ABScJepOVSGq99141icDohkftLhxNBYJ/view?usp=drive_link" target="_blank" style="margin-top: 0.6rem; display: inline-block;">Link extra 1 →</a>
+      <a href="https://drive.google.com/file/d/1fFNDPdTERkbKK4VtxhmKNDVPIQRXMySx/view?usp=drive_link" target="_blank" style="margin-top: 0.4rem; display: inline-block;">Link extra 2 →</a>
+    </div>
+    <div class="embed-card">
+      <span class="unit-label">RECURSO ADICIONAL</span>
+      <h3>Material Complementario</h3>
+      <p>Enlace adicional relacionado con las unidades del curso.</p>
+      <a href="https://drive.google.com/file/d/1kJUTy_Bu-vijbKfT6Vk8JPnzEofRlloY/view?usp=drive_link" target="_blank">Acceder →</a>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  // Accordion
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // close all
+    document.querySelectorAll('.accordion-trigger.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.style.maxHeight = null;
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+
+  // Reveal answers
+  function reveal(btn) {
+    const item = btn.closest('.repaso-q');
+    item.classList.add('revealed');
+    btn.style.display = 'none';
+  }
+
+  // Timeline animation on scroll
+  const timelineItems = document.querySelectorAll('.timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  timelineItems.forEach(item => observer.observe(item));
+</script>
+</body>
+</html>
+
